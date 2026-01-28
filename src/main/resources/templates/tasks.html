@@ -2,15 +2,41 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Incident Tracker</title>
+    <title>Mini ServiceNow</title>
+
     <link rel="stylesheet" th:href="@{/styles.css}">
 </head>
 <body>
 <div class="container">
+    <header class="app-header">
+        <div class="app-brand">
+            <span class="brand-mini">Mini</span>
+            <span class="brand-name">ServiceNow</span>
+        </div>
+    </header>
+
     <h1>Incident / Task Tracker</h1>
 
     <div class="toolbar">
         <a class="btn" th:href="@{/tasks/new}">+ New Task</a>
+
+        <!-- Status filter -->
+        <form th:action="@{/tasks}" method="get" class="filter">
+            <label for="status">Status:</label>
+            <select name="status" id="status" onchange="this.form.submit()">
+                <option value="" th:selected="${selectedStatus == null}">All</option>
+                <option th:each="s : ${statuses}"
+                        th:value="${s}"
+                        th:text="${s}"
+                        th:selected="${selectedStatus != null and selectedStatus.name() == s.name()}">
+                </option>
+            </select>
+
+            <!-- preserve page size when filtering -->
+            <input type="hidden" name="size" th:value="${size}">
+            <!-- reset to first page when filter changes -->
+            <input type="hidden" name="page" value="0">
+        </form>
     </div>
 
     <table>
@@ -36,11 +62,32 @@
                 </form>
             </td>
         </tr>
+
         <tr th:if="${#lists.isEmpty(tasks)}">
-            <td colspan="5">No tasks yet. Create one.</td>
+            <td colspan="5">No tasks found.</td>
         </tr>
         </tbody>
     </table>
+
+    <!-- Pagination -->
+    <div class="pagination" th:if="${tasksPage.totalPages > 1}">
+        <a class="btn"
+           th:if="${tasksPage.hasPrevious()}"
+           th:href="@{/tasks(page=${tasksPage.number - 1}, size=${size}, status=${selectedStatus})}">
+            Prev
+        </a>
+
+        <span class="page-info">
+      Page <span th:text="${tasksPage.number + 1}"></span> of <span th:text="${tasksPage.totalPages}"></span>
+    </span>
+
+        <a class="btn"
+           th:if="${tasksPage.hasNext()}"
+           th:href="@{/tasks(page=${tasksPage.number + 1}, size=${size}, status=${selectedStatus})}">
+            Next
+        </a>
+    </div>
+
 </div>
 </body>
 </html>

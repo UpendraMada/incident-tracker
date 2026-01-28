@@ -4,11 +4,15 @@ import com.miniservicenow.incident_tracker.model.Task;
 import com.miniservicenow.incident_tracker.model.TaskStatus;
 import com.miniservicenow.incident_tracker.service.TaskService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
 
 @Controller
 public class TaskController {
@@ -24,8 +28,24 @@ public class TaskController {
     }
 
     @GetMapping("/tasks")
-    public String listTasks(Model model) {
-        model.addAttribute("tasks", service.findAll());
+    public String listTasks(
+            @RequestParam Optional<TaskStatus> status,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            Model model
+    ) {
+        // Sort newest first (by id). You can also sort by createdAt if you prefer.
+        var pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"));
+
+        Page<?> tasksPage = service.findTasks(status, pageable);
+
+        model.addAttribute("tasksPage", tasksPage);
+        model.addAttribute("tasks", tasksPage.getContent());
+        model.addAttribute("statuses", TaskStatus.values());
+        model.addAttribute("selectedStatus", status.orElse(null));
+        model.addAttribute("page", page);
+        model.addAttribute("size", size);
+
         return "tasks";
     }
 

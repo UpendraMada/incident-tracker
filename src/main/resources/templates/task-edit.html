@@ -2,11 +2,18 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Task</title>
+    <title>Mini ServiceNow</title>
     <link rel="stylesheet" th:href="@{/styles.css}">
 </head>
 <body>
 <div class="container">
+    <header class="app-header">
+        <div class="app-brand">
+            <span class="brand-mini">Mini</span>
+            <span class="brand-name">ServiceNow</span>
+        </div>
+    </header>
+
     <h1>Edit Task</h1>
 
     <form th:action="@{/tasks/{id}(id=${task.id})}" th:object="${task}" method="post" class="card">
