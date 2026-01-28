@@ -1,0 +1,32 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Task</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Edit Task</h1>
+
+    <form th:action="@{/tasks/{id}(id=${task.id})}" th:object="${task}" method="post" class="card">
+        <label>Title</label>
+        <input type="text" th:field="*{title}" />
+        <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+
+        <label>Description</label>
+        <textarea th:field="*{description}" rows="4"></textarea>
+
+        <label>Status</label>
+        <select th:field="*{status}">
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+        </select>
+
+        <div class="row">
+            <button class="btn" type="submit">Update</button>
+            <a class="btn btn-secondary" th:href="@{/tasks}">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

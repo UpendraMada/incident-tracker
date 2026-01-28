@@ -1,0 +1,86 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 24px;
+    background: #fafafa;
+}
+
+.container {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin-bottom: 16px;
+}
+
+.toolbar {
+    margin: 12px 0 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    border-bottom: 1px solid #eee;
+    padding: 10px;
+    text-align: left;
+}
+
+.card {
+    background: white;
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    max-width: 650px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #222;
+    background: white;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.btn-secondary {
+    border-color: #666;
+    color: #666;
+}
+
+.btn-danger {
+    border-color: #b00020;
+    color: #b00020;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.error {
+    color: #b00020;
+    margin-top: 6px;
+}

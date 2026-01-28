@@ -1,0 +1,46 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Incident Tracker</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Incident / Task Tracker</h1>
+
+    <div class="toolbar">
+        <a class="btn" th:href="@{/tasks/new}">+ New Task</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${tasks}">
+            <td th:text="${t.id}"></td>
+            <td th:text="${t.title}"></td>
+            <td th:text="${t.status}"></td>
+            <td th:text="${t.createdAt}"></td>
+            <td class="actions">
+                <a class="btn" th:href="@{/tasks/{id}/edit(id=${t.id})}">Edit</a>
+                <form th:action="@{/tasks/{id}/delete(id=${t.id})}" method="post" style="display:inline;">
+                    <button class="btn btn-danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(tasks)}">
+            <td colspan="5">No tasks yet. Create one.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
